@@ -1,0 +1,6 @@
+data/creditcard.csv
+sql/fraud.db
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/

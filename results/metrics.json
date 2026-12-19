@@ -1,0 +1,495 @@
+{
+  "rows_raw": 284807,
+  "duplicates_removed": 1081,
+  "rows_used": 283726,
+  "frauds": 473,
+  "fraud_rate_pct": 0.167,
+  "split": {
+    "train": {
+      "rows": 170235,
+      "frauds": 342,
+      "fraud rate %": 0.201,
+      "from hour": 0.0,
+      "to hour": 33.4
+    },
+    "validation": {
+      "rows": 56745,
+      "frauds": 57,
+      "fraud rate %": 0.1,
+      "from hour": 33.4,
+      "to hour": 40.3
+    },
+    "test": {
+      "rows": 56746,
+      "frauds": 74,
+      "fraud rate %": 0.13,
+      "from hour": 40.3,
+      "to hour": 48.0
+    }
+  },
+  "models": {
+    "Logistic Regression": {
+      "PR-AUC (validation)": 0.753,
+      "PR-AUC (test)": 0.744,
+      "ROC-AUC (test)": 0.981,
+      "train seconds": 0.4
+    },
+    "Random Forest": {
+      "PR-AUC (validation)": 0.754,
+      "PR-AUC (test)": 0.804,
+      "ROC-AUC (test)": 0.943,
+      "train seconds": 46.8
+    },
+    "LightGBM": {
+      "PR-AUC (validation)": 0.777,
+      "PR-AUC (test)": 0.78,
+      "ROC-AUC (test)": 0.982,
+      "train seconds": 4.5
+    }
+  },
+  "best_model": "LightGBM",
+  "threshold": 0.795,
+  "review_cost": 5.0,
+  "test_table": {
+    "Default threshold 0.5": {
+      "threshold": 0.5,
+      "alerts": 96.0,
+      "frauds caught": 59.0,
+      "frauds missed": 15.0,
+      "false alarms": 37.0,
+      "precision": 0.6146,
+      "recall": 0.7973,
+      "total cost": 2582.79,
+      "saving vs no model %": 66.6
+    },
+    "Cost-optimal threshold": {
+      "threshold": 0.795,
+      "alerts": 64.0,
+      "frauds caught": 54.0,
+      "frauds missed": 20.0,
+      "false alarms": 10.0,
+      "precision": 0.8438,
+      "recall": 0.7297,
+      "total cost": 2772.05,
+      "saving vs no model %": 64.1
+    },
+    "No model (no alerts)": {
+      "threshold": null,
+      "alerts": 0.0,
+      "frauds caught": 0.0,
+      "frauds missed": 74.0,
+      "false alarms": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "total cost": 7727.67,
+      "saving vs no model %": 0.0
+    }
+  },
+  "bootstrap_ci_95": {
+    "PR-AUC": {
+      "estimate": 0.78,
+      "95% CI low": 0.692,
+      "95% CI high": 0.863
+    },
+    "Recall": {
+      "estimate": 0.73,
+      "95% CI low": 0.635,
+      "95% CI high": 0.831
+    },
+    "Precision": {
+      "estimate": 0.844,
+      "95% CI low": 0.754,
+      "95% CI high": 0.923
+    },
+    "Cost saving vs no model (%)": {
+      "estimate": 64.128,
+      "95% CI low": 33.29,
+      "95% CI high": 90.999
+    }
+  },
+  "cost_sensitivity": {
+    "1": {
+      "tuned threshold": 0.015,
+      "alerts": 953,
+      "frauds caught": 62,
+      "false alarms": 891,
+      "saving, tuned (%)": 57.8,
+      "saving, fixed 0.5 (%)": 68.5
+    },
+    "2": {
+      "tuned threshold": 0.795,
+      "alerts": 64,
+      "frauds caught": 54,
+      "false alarms": 10,
+      "saving, tuned (%)": 64.5,
+      "saving, fixed 0.5 (%)": 68.0
+    },
+    "5": {
+      "tuned threshold": 0.795,
+      "alerts": 64,
+      "frauds caught": 54,
+      "false alarms": 10,
+      "saving, tuned (%)": 64.1,
+      "saving, fixed 0.5 (%)": 66.6
+    },
+    "10": {
+      "tuned threshold": 0.795,
+      "alerts": 64,
+      "frauds caught": 54,
+      "false alarms": 10,
+      "saving, tuned (%)": 63.5,
+      "saving, fixed 0.5 (%)": 64.2
+    },
+    "20": {
+      "tuned threshold": 0.795,
+      "alerts": 64,
+      "frauds caught": 54,
+      "false alarms": 10,
+      "saving, tuned (%)": 62.2,
+      "saving, fixed 0.5 (%)": 59.4
+    },
+    "50": {
+      "tuned threshold": 0.885,
+      "alerts": 60,
+      "frauds caught": 52,
+      "false alarms": 8,
+      "saving, tuned (%)": 59.0,
+      "saving, fixed 0.5 (%)": 45.0
+    }
+  },
+  "isolation_forest_pr_auc_test": 0.0429,
+  "isolation_forest_frauds_in_top1pct": 35,
+  "test_frauds": 74,
+  "stability": {
+    "Window 1": {
+      "from hour": 33.4,
+      "to hour": 38.1,
+      "frauds": 34,
+      "PR-AUC": 0.771,
+      "recall at threshold": 0.765,
+      "precision at threshold": 0.788
+    },
+    "Window 2": {
+      "from hour": 38.1,
+      "to hour": 42.6,
+      "frauds": 54,
+      "PR-AUC": 0.829,
+      "recall at threshold": 0.778,
+      "precision at threshold": 0.894
+    },
+    "Window 3": {
+      "from hour": 42.6,
+      "to hour": 48.0,
+      "frauds": 43,
+      "PR-AUC": 0.721,
+      "recall at threshold": 0.674,
+      "precision at threshold": 0.784
+    }
+  },
+  "top_shap_features": {
+    "V14": 0.787,
+    "V4": 0.53,
+    "V8": 0.367,
+    "V22": 0.321,
+    "V12": 0.29,
+    "log_amount": 0.254,
+    "hour_sin": 0.238,
+    "V10": 0.224
+  },
+  "sql_results": {
+    "outcome_summary": [
+      {
+        "outcome": "TP",
+        "transactions": 54,
+        "total_amount": 5005.62
+      },
+      {
+        "outcome": "FN",
+        "transactions": 20,
+        "total_amount": 2722.05
+      },
+      {
+        "outcome": "FP",
+        "transactions": 10,
+        "total_amount": 27416.3
+      },
+      {
+        "outcome": "TN",
+        "transactions": 56662,
+        "total_amount": 4426972.53
+      }
+    ],
+    "fraud_rate_by_hour": [
+      {
+        "hour_of_day": 2,
+        "transactions": 3308,
+        "frauds": 48,
+        "frauds_per_10k": 145.1
+      },
+      {
+        "hour_of_day": 4,
+        "transactions": 2204,
+        "frauds": 23,
+        "frauds_per_10k": 104.4
+      },
+      {
+        "hour_of_day": 3,
+        "transactions": 3487,
+        "frauds": 17,
+        "frauds_per_10k": 48.8
+      },
+      {
+        "hour_of_day": 5,
+        "transactions": 2988,
+        "frauds": 11,
+        "frauds_per_10k": 36.8
+      },
+      {
+        "hour_of_day": 7,
+        "transactions": 7233,
+        "frauds": 23,
+        "frauds_per_10k": 31.8
+      },
+      {
+        "hour_of_day": 11,
+        "transactions": 16781,
+        "frauds": 53,
+        "frauds_per_10k": 31.6
+      },
+      {
+        "hour_of_day": 1,
+        "transactions": 4208,
+        "frauds": 10,
+        "frauds_per_10k": 23.8
+      },
+      {
+        "hour_of_day": 6,
+        "transactions": 4082,
+        "frauds": 9,
+        "frauds_per_10k": 22.0
+      }
+    ],
+    "model_by_amount_band": [
+      {
+        "amount_band": "1_under_10",
+        "transactions": 22305,
+        "frauds": 44,
+        "alerts": 41,
+        "frauds_caught": 35,
+        "recall_pct": 79.5
+      },
+      {
+        "amount_band": "2_10_to_50",
+        "transactions": 17746,
+        "frauds": 10,
+        "alerts": 4,
+        "frauds_caught": 4,
+        "recall_pct": 40.0
+      },
+      {
+        "amount_band": "3_50_to_200",
+        "transactions": 11661,
+        "frauds": 9,
+        "alerts": 8,
+        "frauds_caught": 8,
+        "recall_pct": 88.9
+      },
+      {
+        "amount_band": "4_200_to_1000",
+        "transactions": 4532,
+        "frauds": 9,
+        "alerts": 8,
+        "frauds_caught": 6,
+        "recall_pct": 66.7
+      },
+      {
+        "amount_band": "5_1000_plus",
+        "transactions": 502,
+        "frauds": 2,
+        "alerts": 3,
+        "frauds_caught": 1,
+        "recall_pct": 50.0
+      }
+    ],
+    "top_flagged_transactions": [
+      {
+        "time_sec": 167338,
+        "amount": 349.08,
+        "fraud_score": 1.0,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 152058,
+        "amount": 1.0,
+        "fraud_score": 0.999,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 160895,
+        "amount": 127.14,
+        "fraud_score": 0.999,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 148476,
+        "amount": 0.76,
+        "fraud_score": 0.998,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 151029,
+        "amount": 10.7,
+        "fraud_score": 0.998,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 152036,
+        "amount": 1.0,
+        "fraud_score": 0.998,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 152098,
+        "amount": 1.0,
+        "fraud_score": 0.998,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 153761,
+        "amount": 51.37,
+        "fraud_score": 0.998,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 149582,
+        "amount": 1.1,
+        "fraud_score": 0.997,
+        "is_fraud": 1
+      },
+      {
+        "time_sec": 150138,
+        "amount": 50.0,
+        "fraud_score": 0.997,
+        "is_fraud": 1
+      }
+    ],
+    "biggest_missed_frauds": [
+      {
+        "time_sec": 154309,
+        "amount": 1096.99,
+        "fraud_score": 0.001
+      },
+      {
+        "time_sec": 166831,
+        "amount": 634.3,
+        "fraud_score": 0.015
+      },
+      {
+        "time_sec": 152802,
+        "amount": 357.95,
+        "fraud_score": 0.006
+      },
+      {
+        "time_sec": 150139,
+        "amount": 237.26,
+        "fraud_score": 0.58
+      },
+      {
+        "time_sec": 156685,
+        "amount": 187.11,
+        "fraud_score": 0.001
+      },
+      {
+        "time_sec": 170348,
+        "amount": 42.53,
+        "fraud_score": 0.001
+      },
+      {
+        "time_sec": 163181,
+        "amount": 39.98,
+        "fraud_score": 0.627
+      },
+      {
+        "time_sec": 166028,
+        "amount": 39.9,
+        "fraud_score": 0.632
+      },
+      {
+        "time_sec": 166883,
+        "amount": 19.95,
+        "fraud_score": 0.006
+      },
+      {
+        "time_sec": 149676,
+        "amount": 17.39,
+        "fraud_score": 0.011
+      }
+    ],
+    "hours_with_most_fraud_value": [
+      {
+        "hour_from_start": 11,
+        "transactions": 8474,
+        "frauds": 43,
+        "fraud_value": 5393.83,
+        "value_rank": 1,
+        "cumulative_pct_of_fraud_value": 25.1
+      },
+      {
+        "hour_from_start": 42,
+        "transactions": 8411,
+        "frauds": 18,
+        "fraud_value": 3367.58,
+        "value_rank": 2,
+        "cumulative_pct_of_fraud_value": 95.2
+      },
+      {
+        "hour_from_start": 36,
+        "transactions": 7675,
+        "frauds": 8,
+        "fraud_value": 3181.65,
+        "value_rank": 3,
+        "cumulative_pct_of_fraud_value": 77.4
+      },
+      {
+        "hour_from_start": 18,
+        "transactions": 8548,
+        "frauds": 10,
+        "fraud_value": 2972.56,
+        "value_rank": 4,
+        "cumulative_pct_of_fraud_value": 45.7
+      },
+      {
+        "hour_from_start": 17,
+        "transactions": 7874,
+        "frauds": 12,
+        "fraud_value": 2916.38,
+        "value_rank": 5,
+        "cumulative_pct_of_fraud_value": 40.7
+      },
+      {
+        "hour_from_start": 7,
+        "transactions": 3366,
+        "frauds": 23,
+        "fraud_value": 2757.78,
+        "value_rank": 6,
+        "cumulative_pct_of_fraud_value": 13.6
+      },
+      {
+        "hour_from_start": 16,
+        "transactions": 7770,
+        "frauds": 14,
+        "fraud_value": 2734.64,
+        "value_rank": 7,
+        "cumulative_pct_of_fraud_value": 35.7
+      },
+      {
+        "hour_from_start": 38,
+        "transactions": 8508,
+        "frauds": 10,
+        "fraud_value": 2236.25,
+        "value_rank": 8,
+        "cumulative_pct_of_fraud_value": 84.0
+      }
+    ]
+  }
+}
