@@ -1,5 +1,7 @@
 # Credit Card Fraud Detection: a time-aware, cost-aware rebuild
 
+**Live demo:** https://credit-card-fraud-detection-sayooj.streamlit.app
+
 A fraud detection project on the public ULB / Worldline credit card dataset (European cardholders, September 2013). It is a rebuild of an earlier accuracy-based version, redone the way a bank would evaluate it: train on earlier transactions, test on later ones, judge with metrics that suit rare fraud, and tie the alert threshold to money.
 
 **Files:** `credit_card_fraud_detection.ipynb` (full analysis with outputs), `app.py` (Streamlit demo), `model/` (trained model), `results/metrics.json`, `sql/` (queries and build script), `bi/` (scored data and Power BI guide).
